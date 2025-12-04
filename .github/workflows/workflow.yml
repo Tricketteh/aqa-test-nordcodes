@@ -1,0 +1,25 @@
+name: CI - run tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install p7zip
+        run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+      - name: Download SUT archive
+        run: |
+          curl -sS -o aqa.7z "https://gametests.nyc.wf/aqa.7z"
+          7z x -p'g7%Kp9#rX2bL' aqa.7z -aoa
+          ls -la
+
+      - name: Run tests
+        run: mvn -B test
